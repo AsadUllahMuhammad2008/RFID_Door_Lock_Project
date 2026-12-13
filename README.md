@@ -109,35 +109,43 @@ Replace it with your own scanned UID. Do not treat the example UID as a universa
 
 **7.** The reader is told to halt the card session so it can process a later scan.
 
-Adjustable settings
+## Adjustable settings
+
 These constants near the top of the sketch control the main behavior:
+```
 constexpr byte LOCKED_ANGLE = 0;
 constexpr byte UNLOCKED_ANGLE = 90;
 constexpr unsigned long UNLOCK_TIME_MS = 5000;
 const char AUTHORIZED_UID[] = "A3 41 7C 1E";
+```
 Adjust the servo angles to suit the mechanism, but check that the servo linkage does not bind at either endpoint. The five-second interval is in milliseconds.
-Test checklist
-- [ ] On power-up, the servo moves to the locked angle and the LCD prompts for a card.
-- [ ] The MFRC522 reads a card and prints its UID in the Serial Monitor.
-- [ ] The configured UID is accepted: servo moves, green LED turns on, and the success beep sounds.
-- [ ] After five seconds, the servo returns to the locked angle and the red LED turns on.
-- [ ] An unrecognized UID shows an access-denied message and sounds the warning tone.
-- [ ] Repeated scans do not cause resets, brownouts, or loose-wire behavior.
-- [ ] The LCD works at the configured I2C address.
-Known limitations and possible improvements
-- UID-only authentication: the sketch compares a card UID, not cryptographically authenticated credentials. Some RFID UIDs can be copied or emulated. Do not use this as production-grade access control.
-- Unauthorized scan while unlocked: in the current sketch, an unknown card changes the LEDs and LCD to the denied state but does not immediately command the servo to relock. The original unlock timer continues. Consider explicitly deciding whether a denied scan should leave the existing unlock interval unchanged or force an immediate lock.
-- Blocking denial message: delay(1200) pauses card scanning briefly after a rejected card. A non-blocking timer could improve responsiveness.
-- Mechanical security: a hobby servo and a breadboard circuit are demonstration hardware, not a secure door strike or fail-safe locking assembly.
-- Power integrity: insufficient servo current can cause resets. Use a suitable regulated supply and common ground.
-- UID format and memory: for a more robust embedded implementation, consider fixed-size UID byte comparisons instead of Arduino String objects.
-Repository structure
-A simple layout for the GitHub repository is:
-rfid-based-smart-door-lock/
+
+## Test checklist
+
+- On power-up, the servo moves to the locked angle and the LCD prompts for a card.
+- The MFRC522 reads a card and prints its UID in the Serial Monitor.
+- The configured UID is accepted: servo moves, green LED turns on, and the success beep sounds.
+- After five seconds, the servo returns to the locked angle and the red LED turns on.
+- An unrecognized UID shows an access-denied message and sounds the warning tone.
+- Repeated scans do not cause resets, brownouts, or loose-wire behavior.
+- The LCD works at the configured I2C address.
+
+## Known limitations and possible improvements
+
+- **UID-only authentication:** the sketch compares a card UID, not cryptographically authenticated credentials. Some RFID UIDs can be copied or emulated. Do not use this as production-grade access control.
+- **Unauthorized scan while unlocked:** in the current sketch, an unknown card changes the LEDs and LCD to the denied state but does not immediately command the servo to relock. The original unlock timer continues. Consider explicitly deciding whether a denied scan should leave the existing unlock interval unchanged or force an immediate lock.
+- **Blocking denial message:** delay(1200) pauses card scanning briefly after a rejected card. A non-blocking timer could improve responsiveness.
+- **Mechanical security:** a hobby servo and a breadboard circuit are demonstration hardware, not a secure door strike or fail-safe locking assembly.
+- **Power integrity:** insufficient servo current can cause resets. Use a suitable regulated supply and common ground.
+- **UID format and memory:** for a more robust embedded implementation, consider fixed-size UID byte comparisons instead of Arduino String objects.
+
+## Repository structure
+```
+RFID_Door_Lock_Project/
 ├── README.md
-├── RFID_Access_Control.ino
-└── rfid_door_lock_assets/
-    └── rfid-door-lock-circuit.png
-Save this document as README.md, put your Arduino sketch in the repository (for example, as RFID_Access_Control.ino), and keep the circuit image at the path shown above so the README image renders on GitHub.
-License
-Add the license you choose as a LICENSE file in the repository. Until a license is included, do not assume that others have permission to reuse, modify, or distribute the project.
+├── Project_Report.pdf
+├── RFID_Door_Lock_Project.ino
+└── RFID Door Lock Project.png
+```
+## License
+I have use the MIT License.
